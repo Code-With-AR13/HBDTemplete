@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#120c24">
+  <title>Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <!-- 1. PASSCODE -->
+    <section class="screen active" id="lockScreen">
+      <div class="card lock-card">
+        <div class="monogram"><span data-initial>S</span></div>
+        <div class="art-frame">
+          <div class="art-inner">
+            <svg class="gift" viewBox="0 0 64 64" aria-hidden="true">
+              <defs>
+                <linearGradient id="giftGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f6e3b4"/><stop offset="1" stop-color="#b8873a"/>
+                </linearGradient>
+              </defs>
+              <rect x="12" y="30" width="40" height="26" rx="3" fill="#6e1426"/>
+              <rect x="29" y="30" width="6" height="26" fill="url(#giftGold)"/>
+              <g class="gift-lid">
+                <rect x="9" y="22" width="46" height="10" rx="3" fill="#8a1c33"/>
+                <rect x="29" y="22" width="6" height="10" fill="url(#giftGold)"/>
+                <path d="M32 22 C24 10 14 14 20 21 Z M32 22 C40 10 50 14 44 21 Z" fill="url(#giftGold)"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <p class="eyebrow">A private celebration</p>
+        <h1>Enter the Passcode</h1>
+        <p class="sub-line">Something special has been prepared for <span data-name>Sendralla</span>.</p>
+
+        <div class="dots" id="dots" aria-label="Passcode">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="keypad">
+          <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+          <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+          <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+          <button class="empty" disabled></button><button data-key="0">0</button><button class="backspace" id="backspace" aria-label="Delete">⌫</button>
+        </div>
+        <button class="btn btn-gold" id="unlock">Unlock</button>
+      </div>
+    </section>
+
+    <!-- 2. WRONG -->
+    <section class="screen" id="wrongScreen">
+      <div class="card small-card">
+        <div class="lock-icon" aria-hidden="true">
+          <span class="shackle"></span>
+          <span class="body"></span>
+        </div>
+        <h2>That Passcode Isn't Quite Right</h2>
+        <p class="hint-line">Hint: it's a date worth remembering.</p>
+        <button class="btn btn-gold" id="tryAgain">Try Again</button>
+      </div>
+    </section>
+
+    <!-- 3. ENVELOPE -->
+    <section class="screen" id="envelopeScreen">
+      <div class="card envelope-card">
+        <p class="eyebrow">Delivered with warm wishes</p>
+        <h2>A Message Awaits You</h2>
+        <button class="envelope" id="envelope" aria-label="Open the envelope">
+          <span class="env-back"></span>
+          <span class="env-letter">
+            <span class="letter-line"></span>
+            <span class="letter-line"></span>
+            <span class="letter-line short"></span>
+          </span>
+          <span class="env-front"></span>
+          <span class="env-flap"></span>
+          <span class="env-seal">✦</span>
+        </button>
+        <p class="tap-hint">Tap the envelope to open</p>
+      </div>
+    </section>
+
+    <!-- 4. BLESSINGS -->
+    <section class="screen" id="blessingScreen">
+      <div class="card blessing-card">
+        <p class="eyebrow">Heartfelt blessings</p>
+        <h2>Prayers for <span data-name>Sendralla</span></h2>
+        <div class="divider"><span>❖</span></div>
+        <ul class="blessings">
+          <li>May Allah fill this new year of your life with peace, purpose and quiet joy.</li>
+          <li>May every sincere prayer be answered, and every effort be rewarded.</li>
+          <li>May you be protected from every hardship, and granted ease in every path.</li>
+          <li>May your days be rich in good health, kind company and laughter.</li>
+          <li>May your heart always find contentment, and your home always find warmth.</li>
+          <li class="ameen">Ameen.</li>
+        </ul>
+        <button class="btn btn-gold" id="toCake">Continue</button>
+      </div>
+    </section>
+
+    <!-- 5. MAKE A WISH -->
+    <section class="screen" id="cakeScreen">
+      <div class="card cake-card">
+        <p class="eyebrow">One more thing</p>
+        <h2>Make a Wish</h2>
+        <p class="sub-line">Close your eyes, make a wish, then blow out the candles.</p>
+
+        <div class="cake" id="cake" aria-hidden="true">
+          <div class="candles">
+            <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+            <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+            <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+          </div>
+          <div class="tier tier-top"><span class="drip"></span></div>
+          <div class="tier tier-bottom"><span class="pearls"></span></div>
+          <div class="plate"></div>
+        </div>
+
+        <button class="btn btn-gold" id="blow">Blow the Candles</button>
+      </div>
+    </section>
+
+    <!-- 6. CELEBRATION -->
+    <section class="screen" id="finalScreen">
+      <div class="card final-card">
+        <div class="halo" aria-hidden="true"></div>
+        <p class="eyebrow">Today we celebrate</p>
+        <h2 class="script-title">Happy Birthday</h2>
+        <p class="final-name" data-name>Sendralla</p>
+        <div class="divider"><span>❖</span></div>
+        <p class="final-text">
+          Wishing you a year filled with blessings, growth and beautiful moments.
+          May happiness follow you wherever you go.
+        </p>
+        <div class="actions">
+          <button class="btn btn-gold" id="wishes">Wishes</button>
+          <button class="btn btn-ghost" id="replay">Replay</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WISHES FOR THE YEAR -->
+    <section class="screen" id="wishesScreen">
+      <div class="card wishes-card">
+        <p class="eyebrow">For the year ahead</p>
+        <h2>Four Wishes</h2>
+        <p class="sub-line">Tap each card to reveal a wish.</p>
+        <div class="wish-grid">
+          <button class="flip"><span class="flip-inner">
+            <span class="face front"><span class="icon">✦</span>Health</span>
+            <span class="face back">Strength in body and calm in mind, every single day.</span>
+          </span></button>
+          <button class="flip"><span class="flip-inner">
+            <span class="face front"><span class="icon">❖</span>Success</span>
+            <span class="face back">Every goal reached and every effort richly rewarded.</span>
+          </span></button>
+          <button class="flip"><span class="flip-inner">
+            <span class="face front"><span class="icon">✧</span>Happiness</span>
+            <span class="face back">Laughter that comes easily and joy that stays long.</span>
+          </span></button>
+          <button class="flip"><span class="flip-inner">
+            <span class="face front"><span class="icon">❋</span>Peace</span>
+            <span class="face back">Contentment of heart and ease in every path ahead.</span>
+          </span></button>
+        </div>
+        <div class="actions">
+          <button class="btn btn-gold" id="wishesReplay">Replay</button>
+          <button class="btn btn-ghost" id="backToFinal">Back</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
